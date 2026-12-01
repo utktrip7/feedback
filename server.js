@@ -6,10 +6,12 @@ const rateLimit = require("express-rate-limit");
 const path = require("path");
 
 const app = express();
+app.set("trust proxy", 1);
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
-app.listen(3000, () => console.log("Server on http://localhost:3000"));
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log("Server on port " + PORT));
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
