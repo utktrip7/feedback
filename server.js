@@ -2,6 +2,7 @@ require("dotenv").config();
 const { Resend } = require("resend");
 const resend = new Resend(process.env.RESEND_API_KEY);
 const express = require("express");
+const rateLimit = require("express-rate-limit");
 const path = require("path");
 
 const app = express();
@@ -10,8 +11,19 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.listen(3000, () => console.log("Server on http://localhost:3000"));
 
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: { error: "Too many submissions. Try again later." },
+});
+app.use("/api/feedback", limiter);
+
 app.post("/api/feedback", async (req, res) => {
-  const { project, name, email, feedback, rating } = req.body;
+  const { project, name, email, feedback, rating, website } = req.body;
+
+  if (website) {
+    return res.json({ ok: true });
+  }
 
   if (!project) {
     return res.status(400).json({ error: "Please select a project." });
@@ -24,7 +36,7 @@ app.post("/api/feedback", async (req, res) => {
     return res.status(400).json({ error: "Please give a rating from 1 to 5." });
   }
 
-   try {
+  try {
     await resend.emails.send({
       from: "Feedback <onboarding@resend.dev>",
       to: process.env.MY_EMAIL,
@@ -43,4 +55,3 @@ app.post("/api/feedback", async (req, res) => {
     res.status(500).json({ error: "Could not send. Try again later." });
   }
 });
-

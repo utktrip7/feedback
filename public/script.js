@@ -24,7 +24,7 @@ document
   .querySelector(".star_group")
   .addEventListener("mouseleave", () => paint(0, "hovered"));
 
-  const submitBtn = document.querySelector(".submit_button");
+const submitBtn = document.querySelector(".submit_button");
 
 submitBtn.addEventListener("click", async () => {
   const data = {
@@ -33,6 +33,7 @@ submitBtn.addEventListener("click", async () => {
     email: document.getElementById("email").value,
     feedback: document.getElementById("feedback").value,
     rating: ratingInput.value,
+    website: document.getElementById("website").value,
   };
 
   const res = await fetch("/api/feedback", {
@@ -44,3 +45,25 @@ submitBtn.addEventListener("click", async () => {
   const result = await res.json();
   alert(res.ok ? "Thanks for the feedback!" : result.error);
 });
+
+const select = document.getElementById("project-select");
+
+async function loadRepos() {
+  const res = await fetch(
+    "https://api.github.com/users/utktrip7/repos?per_page=100",
+  );
+  const repos = await res.json();
+  const list = repos.filter((r) => !r.fork);
+
+  select.innerHTML =
+    '<option value="" disabled selected>Select a project</option>';
+
+  list.forEach((repo) => {
+    const opt = document.createElement("option");
+    opt.value = repo.name;
+    opt.textContent = repo.name;
+    select.appendChild(opt);
+  });
+}
+
+loadRepos();
