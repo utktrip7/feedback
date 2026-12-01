@@ -1,9 +1,46 @@
+require("dotenv").config();
+const { Resend } = require("resend");
+const resend = new Resend(process.env.RESEND_API_KEY);
 const express = require("express");
 const path = require("path");
-require("dotenv").config();
 
 const app = express();
 app.use(express.json());
-app.use(express.static(__dirname));
+app.use(express.static(path.join(__dirname, "public")));
 
 app.listen(3000, () => console.log("Server on http://localhost:3000"));
+
+app.post("/api/feedback", async (req, res) => {
+  const { project, name, email, feedback, rating } = req.body;
+
+  if (!project) {
+    return res.status(400).json({ error: "Please select a project." });
+  }
+  if (!feedback || feedback.trim().length < 5) {
+    return res.status(400).json({ error: "Please write some feedback." });
+  }
+  const stars = Number(rating);
+  if (!Number.isInteger(stars) || stars < 1 || stars > 5) {
+    return res.status(400).json({ error: "Please give a rating from 1 to 5." });
+  }
+
+   try {
+    await resend.emails.send({
+      from: "Feedback <onboarding@resend.dev>",
+      to: process.env.MY_EMAIL,
+      subject: `New feedback: ${project} (${stars}/5)`,
+      text:
+        `Project: ${project}\n` +
+        `Name: ${name || "Not given"}\n` +
+        `Email: ${email || "Not given"}\n` +
+        `Rating: ${stars}/5\n` +
+        `Time: ${new Date().toLocaleString()}\n\n` +
+        `${feedback}`,
+    });
+    res.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Could not send. Try again later." });
+  }
+});
+

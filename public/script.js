@@ -23,3 +23,24 @@ stars.forEach((star) => {
 document
   .querySelector(".star_group")
   .addEventListener("mouseleave", () => paint(0, "hovered"));
+
+  const submitBtn = document.querySelector(".submit_button");
+
+submitBtn.addEventListener("click", async () => {
+  const data = {
+    project: document.getElementById("project-select").value,
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    feedback: document.getElementById("feedback").value,
+    rating: ratingInput.value,
+  };
+
+  const res = await fetch("/api/feedback", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+
+  const result = await res.json();
+  alert(res.ok ? "Thanks for the feedback!" : result.error);
+});
