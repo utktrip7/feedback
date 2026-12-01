@@ -33,20 +33,159 @@
           </div>
           <div class="credentials">
             <div class="enter_name">
-                <p class="name">Your name</p>
-                <input type="text" name="name" id="name" placeholder="Enter your name (optional)">
+              <p class="name">Your name</p>
+              <input
+                type="text"
+                name="name"
+                id="name"
+                placeholder="Enter your name (optional)"
+              />
             </div>
             <div class="email">
-                <p>Your email</p>
-                <input type="email" name="email" id="email" placeholder="Enter your email (optional)">
+              <p>Your email</p>
+              <input
+                type="email"
+                name="email"
+                id="email"
+                placeholder="Enter your email (optional)"
+              />
             </div>
+          </div>
+          <div class="feedback">
+            <p class="feedback_header">Your feedback</p>
+            <textarea
+              name="feedback"
+              id="feedback"
+              placeholder="What did you like? What could be improved? Did you find any bugs?"
+            ></textarea>
+          </div>
+          <div class="rating_section">
+            <p class="rating_label">How would you rate this project?</p>
+
+            <div class="star_group">
+              <input type="hidden" name="rating" id="rating-input" value="0" />
+
+              <button
+                type="button"
+                class="star_btn"
+                data-value="1"
+                aria-label="1 star"
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                class="star_btn"
+                data-value="2"
+                aria-label="2 stars"
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                class="star_btn"
+                data-value="3"
+                aria-label="3 stars"
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                class="star_btn"
+                data-value="4"
+                aria-label="4 stars"
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                class="star_btn"
+                data-value="5"
+                aria-label="5 stars"
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="submit">
+            <button class="submit_button">Send Feedback</button>
           </div>
         </main>
       </div>
     </div>
-    <!-- <script src="https://unpkg.com/lwkfall"></script>
+    <script src="https://unpkg.com/lwkfall"></script>
     <script>
-      Lwkfall.fall("sakura");
-    </script> -->
+      Lwkfall.fall("snow");
+    </script>
+    <script src="script.js"></script>
   </body>
 </html>
